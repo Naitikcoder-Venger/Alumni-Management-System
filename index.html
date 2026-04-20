@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alumni Management Ecosystem</title>
+    <!-- Brand Favicon -->
+    <link rel="icon" type="image/png" href="alumini_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Background Elements for Glassmorphism Context -->
+    <div class="video-container"
+        style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; opacity: 0.08; pointer-events: none;">
+        <video autoplay muted loop playsinline style="width: 100%; height: 100%; object-fit: cover;">
+            <source src="alumini_bg.mp4" type="video/mp4">
+        </video>
+    </div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="glow glow-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass-panel">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="sparkle-logo-wrap">
+                        <img src="alumini_logo.png" alt="Logo" class="dashboard-logo">
+                        <div class="sparkle s1"></div>
+                        <div class="sparkle s2"></div>
+                        <div class="sparkle s3"></div>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="logo-text">ALUMNI</h1>
+                        <p class="brand-subtext">MANAGEMENT SYSTEM</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <p class="nav-label">Alumni Protocol</p>
+                <div class="nav-item active" data-target="dashboard">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Ecosystem Dashboard</span>
+                </div>
+                <div class="nav-item" data-target="network">
+                    <i class="ph ph-users-three"></i>
+                    <span>Global Network</span>
+                </div>
+                <div class="nav-item" data-target="engagement">
+                    <i class="ph ph-briefcase"></i>
+                    <span>Jobs & Events</span>
+                </div>
+                <div class="nav-item" data-target="mentorship">
+                    <i class="ph ph-brain"></i>
+                    <span>Mentorship Hub ✨</span>
+                </div>
+                <div class="nav-item" data-target="giving">
+                    <i class="ph ph-gift"></i>
+                    <span>Giving & Endowment</span>
+                </div>
+                <div class="nav-item" data-target="records">
+                    <i class="ph ph-file-text"></i>
+                    <span>Academic Records</span>
+                </div>
+                <div class="nav-item" data-target="engine">
+                    <i class="ph ph-database"></i>
+                    <span>Data Sync Engine</span>
+                </div>
+                
+                <p class="nav-label mt-2">Nexus Extensions</p>
+                <div class="nav-item" data-target="membership">
+                    <i class="ph ph-crown" style="color: var(--brand-accent);"></i>
+                    <span>Pro Subscription ✨</span>
+                </div>
+                <div class="nav-item" data-target="aiconfig">
+                    <i class="ph ph-cpu"></i>
+                    <span>AI Matrix Config</span>
+                </div>
+                <div class="nav-item" data-target="analytics">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Ecosystem Analytics</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="upgrade-btn logout-btn" onclick="logoutSession()">
+                    <i class="ph-fill ph-sign-out"></i>
+                    <span style="font-weight: 600;">Secure Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header class="topbar glass-panel">
+                <div class="search-bar">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <input type="text" placeholder="Search alumni, jobs, or mentors...">
+                    <div class="shortcut-key">⌘K</div>
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="icon-btn sync-btn" title="Sync with LinkedIn">
+                        <i class="ph ph-linkedin-logo"></i>
+                    </button>
+                    <div class="notification-container" id="notification-menu-trigger" style="position: relative;">
+                        <button class="icon-btn notification-btn">
+                            <i class="ph ph-bell"></i>
+                            <span class="badge pulse">3</span>
+                        </button>
+                        
+                        <!-- Notification Dropdown Menu -->
+                        <div class="profile-dropdown glass-panel" id="notification-dropdown" style="width: 280px; padding: 0.5rem; right: -10px;">
+                            <div style="padding: 0.5rem 1rem; border-bottom: 1px solid var(--border-light); font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Notifications (3)</div>
+                            <div class="dropdown-item" style="flex-direction: column; align-items: flex-start; gap: 0.25rem; cursor: default;">
+                                <strong style="color: var(--brand-primary); font-size: 0.8rem;">System</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Security protocol updated.</span>
+                            </div>
+                            <div class="dropdown-item" style="flex-direction: column; align-items: flex-start; gap: 0.25rem; cursor: default;">
+                                <strong style="color: var(--success); font-size: 0.8rem;">Network</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Dr. Sarah Chen connected.</span>
+                            </div>
+                            <div class="dropdown-item" style="flex-direction: column; align-items: flex-start; gap: 0.25rem; cursor: default;">
+                                <strong style="color: var(--brand-accent); font-size: 0.8rem;">Jobs</strong>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">New matching role at SpaceX.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- User Profile Dropdown System -->
+                    <div class="user-profile" id="profile-menu-trigger" style="position: relative;">
+                        <div class="avatar-wrap">
+                            <img src="logged_person.png" alt="Logged User Avatar" class="avatar"
+                                style="object-position: center; object-fit: cover;">
+                            <div class="status-indicator online"></div>
+                        </div>
+                        <div class="user-info">
+                            <span class="user-name">Alex Rivera</span>
+                            <span class="user-role" id="dynamic-user-role">Class of '22 • Engineering</span>
+                        </div>
+                        <i class="ph ph-caret-down"></i>
+
+                        <!-- Profile Dropdown Menu -->
+                        <div class="profile-dropdown glass-panel" id="profile-dropdown">
+                            <div class="dropdown-item" style="flex-direction: column; align-items: flex-start; gap: 0.5rem; cursor: default;">
+                                <div style="font-weight: 600; font-size: 0.95rem; display:flex; align-items:center; gap:0.5rem;"><i class="ph ph-gear"></i> Settings</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); display:flex; align-items:center; gap:0.5rem;"><i class="ph ph-envelope"></i> Contact: csedivb69@gmail.com</div>
+                                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; border-top: 1px solid var(--border-light); padding-top: 0.5rem;">
+                                    <span style="font-size: 0.8rem; color: var(--text-muted); display:flex; align-items:center; gap:0.5rem;"><i class="ph ph-sun"></i> Theme Toggle</span>
+                                    <button class="btn btn-outline-small" id="theme-toggle-btn" style="padding: 2px 8px; font-size: 0.7rem;">Light</button>
+                                </div>
+                            </div>
+                            <div class="dropdown-item" style="flex-direction: column; align-items: flex-start; gap: 0.25rem; cursor: default; border-top: 1px solid var(--border-light); padding-top: 0.8rem;">
+                                <div style="font-weight: 600; font-size: 0.95rem; display:flex; align-items:center; gap:0.5rem;"><i class="ph ph-info"></i> About</div>
+                                <div style="font-size: 0.75rem; color: var(--brand-accent);">Developed By Naitik and Shlok for DBMS project using Antigravity</div>
+                            </div>
+                            <div class="dropdown-item text-danger" onclick="logoutSession()" style="font-weight: 600; border-top: 1px solid var(--border-light); padding-top: 0.8rem; margin-top: 0.25rem;">
+                                <i class="ph ph-sign-out"></i> Logout
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <div class="view-content active" id="dashboard-view">
+                <div class="welcome-banner glass-panel premium-gradient">
+                    <div class="banner-content">
+                        <h2 id="dynamic-welcome">Welcome back to the Ecosystem, <span class="text-gradient"
+                                id="banner-user-name">Alex</span>.</h2>
+                        <p>Your institutional ecosystem is thriving. You have 2 new mentorship requests and 5 exclusive
+                            job opportunities awaiting you.</p>
+                        <div class="banner-actions">
+                            <button class="btn btn-primary">Review Matches</button>
+                            <button class="btn btn-secondary">Update Profile</button>
+                        </div>
+                    </div>
+                    <div class="banner-visual">
+                        <div class="stat-circle">
+                            <div class="circle-inner">
+                                <span class="stat-num">98%</span>
+                                <span class="stat-label">Profile Strength</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bento Grid Layout -->
+                <div class="bento-grid">
+                    <!-- Mentorship Hub Widget -->
+                    <div class="bento-card glass-panel span-2">
+                        <div class="card-header">
+                            <h3><i class="ph ph-brain icon-accent"></i> Intelligent Matching</h3>
+                            <button class="icon-btn-small"><i class="ph ph-dots-three"></i></button>
+                        </div>
+                        <div class="card-body">
+                            <p class="section-desc">AI-curated connections based on your trajectory in AI/ML.</p>
+                            <div class="match-list">
+                                <div class="match-item">
+                                    <img src="https://i.pravatar.cc/150?img=33" alt="Mentor" class="avatar-sm">
+                                    <div class="match-info">
+                                        <h4>Dr. Sarah Chen</h4>
+                                        <p>VP Data Science @ NeuralLink</p>
+                                    </div>
+                                    <div class="match-score">94% Match</div>
+                                    <button class="btn btn-outline-small">Connect</button>
+                                </div>
+                                <div class="match-item">
+                                    <img src="https://i.pravatar.cc/150?img=12" alt="Mentor" class="avatar-sm">
+                                    <div class="match-info">
+                                        <h4>Marcus Johnson</h4>
+                                        <p>Senior AI Researcher @ OpenAI</p>
+                                    </div>
+                                    <div class="match-score">89% Match</div>
+                                    <button class="btn btn-outline-small">Connect</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Engagement Engine: Upcoming Events -->
+                    <div class="bento-card glass-panel">
+                        <div class="card-header">
+                            <h3><i class="ph ph-calendar-blank icon-accent"></i> Engagement</h3>
+                            <span class="badge neutral">2 This week</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="event-list">
+                                <div class="event-card">
+                                    <div class="event-date">
+                                        <span class="month">OCT</span>
+                                        <span class="day">14</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Global Tech Summit '26</h4>
+                                        <p>Virtual • Host: Univ. Alumni Asso.</p>
+                                    </div>
+                                </div>
+                                <div class="event-card">
+                                    <div class="event-date">
+                                        <span class="month">OCT</span>
+                                        <span class="day">18</span>
+                                    </div>
+                                    <div class="event-details">
+                                        <h4>Founder's Mixer: Bay Area</h4>
+                                        <p>San Francisco, CA • In-person</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Data Sync Status -->
+                    <div class="bento-card glass-panel">
+                        <div class="card-header">
+                            <h3><i class="ph ph-arrows-clockwise icon-accent"></i> Data Sync</h3>
+                        </div>
+                        <div class="card-body center-flex">
+                            <div class="sync-status">
+                                <div class="sync-ring">
+                                    <i class="ph-fill ph-linkedin-logo linkedin-color"></i>
+                                </div>
+                                <h4>Sync Active</h4>
+                                <p>Last updated: 2 hours ago</p>
+                            </div>
+                            <div class="data-points">
+                                <div class="point"><span>Career</span><i class="ph ph-check-circle text-success"></i>
+                                </div>
+                                <div class="point"><span>Skills</span><i class="ph ph-check-circle text-success"></i>
+                                </div>
+                                <div class="point"><span>Academics</span><i class="ph ph-check-circle text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial & Donation Portal -->
+                    <div class="bento-card glass-panel span-2 giving-card">
+                        <div class="card-header">
+                            <h3><i class="ph ph-chart-line-up icon-accent"></i> Endowment Impact</h3>
+                            <button class="btn btn-primary-small">Donate Now</button>
+                        </div>
+                        <div class="card-body">
+                            <div class="impact-stats">
+                                <div class="stat-box">
+                                    <span class="stat-value">$1,250</span>
+                                    <span class="stat-label">Your Lifetime Impact</span>
+                                </div>
+                                <div class="stat-box">
+                                    <span class="stat-value">5</span>
+                                    <span class="stat-label">Scholars Sponsored</span>
+                                </div>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-header">
+                                    <span>Engineering Wing Expansion</span>
+                                    <span>$4.2M / $5M</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 84%"></div>
+                                    <div class="glow-effect" style="left: 84%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Latest Opportunities -->
+                    <div class="bento-card glass-panel span-full">
+                        <div class="card-header">
+                            <h3><i class="ph ph-briefcase icon-accent"></i> Exclusive Opportunities</h3>
+                            <a href="#" class="view-all">View Job Board <i class="ph ph-arrow-right"></i></a>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Role</th>
+                                        <th>Company</th>
+                                        <th>Location</th>
+                                        <th>Posted By Alumni</th>
+                                        <th>Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Senior Frontend Engineer</strong></td>
+                                        <td><span class="badge company">Vercel</span></td>
+                                        <td>Remote (US)</td>
+                                        <td>
+                                            <div class="user-inline">
+                                                <img src="https://i.pravatar.cc/150?img=51" alt="user">
+                                                <span>David K. ('15)</span>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-outline-small">Apply</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Product Design Lead</strong></td>
+                                        <td><span class="badge company">Stripe</span></td>
+                                        <td>San Francisco, CA</td>
+                                        <td>
+                                            <div class="user-inline">
+                                                <img src="https://i.pravatar.cc/150?img=47" alt="user">
+                                                <span>Elena R. ('18)</span>
+                                            </div>
+                                        </td>
+                                        <td><button class="btn btn-outline-small">Apply</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Network View -->
+            <div class="view-content" id="network-view" style="display: none;">
+                <div class="welcome-banner glass-panel"
+                    style="border-left: 4px solid var(--brand-primary); min-height: 140px;">
+                    <div class="banner-content">
+                        <h2>Global Alumni Network</h2>
+                        <p>Discover, connect, and collaborate with ecosystem members across the globe.</p>
+                    </div>
+                </div>
+                <div class="network-grid">
+                    <div class="alumni-card glass-panel">
+                        <img src="https://i.pravatar.cc/150?img=68" class="alumni-cover" alt="Alumni">
+                        <h4>James Wilson</h4>
+                        <p class="user-role">Class of '18 • Engineering</p>
+                        <div class="alumni-skills">
+                            <span class="skill-pill">React</span><span class="skill-pill">Node.js</span><span
+                                class="skill-pill">AWS</span>
+                        </div>
+                        <button class="btn btn-primary-small" style="width: 100%; margin-top: auto;">Request
+                            Connection</button>
+                    </div>
+                    <div class="alumni-card glass-panel">
+                        <img src="https://i.pravatar.cc/150?img=44" class="alumni-cover" alt="Alumni">
+                        <h4>Olivia Chen</h4>
+                        <p class="user-role">Class of '20 • Science</p>
+                        <div class="alumni-skills">
+                            <span class="skill-pill">Python</span><span class="skill-pill">TensorFlow</span>
+                        </div>
+                        <button class="btn btn-primary-small" style="width: 100%; margin-top: auto;">Request
+                            Connection</button>
+                    </div>
+                    <div class="alumni-card glass-panel">
+                        <img src="https://i.pravatar.cc/150?img=33" class="alumni-cover" alt="Alumni">
+                        <h4>Michael Ross</h4>
+                        <p class="user-role">Class of '15 • Business</p>
+                        <div class="alumni-skills">
+                            <span class="skill-pill">Strategy</span><span class="skill-pill">Finance</span>
+                        </div>
+                        <button class="btn btn-primary-small" style="width: 100%; margin-top: auto;">Request
+                            Connection</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs & Events View -->
+            <div class="view-content" id="engagement-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid #3B82F6; min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(59, 130, 246, 0.1) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #60A5FA); -webkit-background-clip: text; background-clip: text; color: transparent;">Jobs & Events Ecosystem</h2>
+                        <p style="margin-bottom: 2rem;">Exclusive access to AI-curated opportunities and global alumni summits tailored specifically to your exact trajectory.</p>
+                        <div class="banner-actions" style="margin-top: 1rem; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 999px; display: inline-flex; gap: 0.5rem; position: relative; z-index: 10; border: 1px solid rgba(255,255,255,0.05);">
+                            <button class="job-filter-btn active" data-subtarget="sub-events"><i class="ph-fill ph-calendar-star" style="margin-right: 6px;"></i> Priority Summits</button>
+                            <button class="job-filter-btn" data-subtarget="sub-jobs"><i class="ph-fill ph-briefcase" style="margin-right: 6px;"></i> Hidden Job Board</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-events" class="engagement-sub-view" style="display: block;">
+                    <div class="bento-grid">
+                        <div class="bento-card glass-panel span-full">
+                            <div class="card-header" style="justify-content: space-between;">
+                                <h3><i class="ph-fill ph-calendar-star icon-accent"></i> High-Priority Events Pipeline</h3>
+                                <span class="badge company" style="background: rgba(59, 130, 246, 0.1); color: #60A5FA; padding: 4px 12px; border-radius: 8px;">14 Active Events</span>
+                            </div>
+                            <div class="card-body" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                                <!-- Event 1 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+                                    <div style="height: 160px; background: #000; position: relative; display: flex; align-items: center; justify-content: center;">
+                                        <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=800" style="position:absolute; width:100%; height:100%; object-fit:cover; opacity: 0.4;"/>
+                                        <i class="ph-fill ph-play-circle" style="font-size: 4rem; color: #FFF; z-index: 2; cursor: pointer;"></i>
+                                        <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(239, 68, 68, 0.8); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; color: #FFF; z-index: 2;"><i class="ph-fill ph-record"></i> VIRTUAL LIVESTREAM</div>
+                                    </div>
+                                    <div style="padding: 1.5rem;">
+                                        <h4 style="color: #FFF; font-size: 1.25rem;">Global Tech Summit 2026</h4>
+                                        <p style="color: #60A5FA; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;"><i class="ph-fill ph-globe-hemisphere-west"></i> Virtual (Nexus Metaverse) • OCT 14</p>
+                                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Immersive keynote streams from top SV founders.</p>
+                                        <button class="btn btn-outline" style="border-color: #60A5FA; color: #60A5FA; width: 100%;">1-Click RSVP Integration</button>
+                                    </div>
+                                </div>
+                                <!-- Event 2 -->
+                                <div style="background: rgba(0,0,0,0.3); border-radius: 16px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+                                    <div style="height: 160px; background: #000; position: relative; display: flex; align-items: center; justify-content: center;">
+                                        <img src="founders_mixer.png" style="position:absolute; width:100%; height:100%; object-fit:cover; opacity: 0.7;"/>
+                                        <div style="position: absolute; bottom: 10px; left: 10px; background: rgba(245, 158, 11, 0.8); padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; color: #000; z-index: 2;"><i class="ph-fill ph-map-pin"></i> PHYSICAL PROTOCOL</div>
+                                    </div>
+                                    <div style="padding: 1.5rem;">
+                                        <h4 style="color: #FFF; font-size: 1.25rem;">Founder's Mixer: SF</h4>
+                                        <p style="color: #F87171; font-size: 0.85rem; font-weight: 600; margin-bottom: 1rem;"><i class="ph-fill ph-map-pin"></i> CA Innovation Hub • OCT 18</p>
+                                        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Exclusive physical gathering for verified founders generating >$1M ARR.</p>
+                                        <button class="btn btn-outline" style="border-color: #F87171; color: #F87171; width: 100%;"><i class="ph-fill ph-lock-key"></i> Request Invite Protocol</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="sub-jobs" class="engagement-sub-view" style="display: none;">
+                    <div class="bento-grid">
+                        <div class="bento-card glass-panel span-full">
+                            <div class="card-header" style="justify-content: space-between;">
+                                <h3><i class="ph-fill ph-briefcase icon-accent"></i> Hidden Job Opportunities</h3>
+                                <div style="display: flex; gap: 1rem;">
+                                    <input type="text" class="sql-input" placeholder="Search Python, React..." style="padding: 0.5rem 1rem;" />
+                                    <button class="btn btn-outline-small"><i class="ph-fill ph-faders"></i> Custom AI Filters</button>
+                                </div>
+                            </div>
+                            <div class="card-body" style="gap: 1.5rem;">
+                                <!-- Job 1 -->
+                                <div style="display: flex; flex-direction: column; padding: 1.5rem; background: rgba(255,255,255,0.02); border-radius: 16px; border-left: 4px solid #00FFFF;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                                        <div style="display: flex; gap: 1.25rem; align-items: center;">
+                                            <div style="width: 64px; height: 64px; border-radius: 12px; background: #FFF; color: #000; font-weight: 800; font-size: 2rem; display: flex; align-items: center; justify-content: center;">S</div>
+                                            <div>
+                                                <h4 style="font-size: 1.3rem; color: #FFF;">Senior AI Systems Architect</h4>
+                                                <p style="font-size: 0.9rem; color: var(--text-muted);">Stripe • SF / Remote • $250k - $320k + Equity</p>
+                                            </div>
+                                        </div>
+                                        <div style="background: rgba(0, 255, 255, 0.1); color: #00FFFF; border: 1px solid #00FFFF; padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; height: fit-content;">94% Match</div>
+                                    </div>
+                                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                                        <span style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.1);">Distributed Systems</span>
+                                        <span style="background: rgba(255,255,255,0.05); padding: 4px 12px; border-radius: 12px; font-size: 0.8rem; border: 1px solid rgba(255,255,255,0.1);">Python / Go</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://i.pravatar.cc/150?img=40" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #00FFFF;" />
+                                            <div>
+                                                <div style="font-size: 0.85rem; color: #FFF; font-weight: 600;">Referred internally by Jonathan Wei ('16)</div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" style="background: #00FFFF; color: #000; font-weight: 800;">1-Click AI Apply</button>
+                                    </div>
+                                </div>
+                                <!-- Job 2 -->
+                                <div style="display: flex; flex-direction: column; padding: 1.5rem; background: rgba(255,255,255,0.02); border-radius: 16px; border-left: 4px solid #FCD34D;">
+                                    <div style="display: flex; justify-content: space-between; margin-bottom: 1.5rem;">
+                                        <div style="display: flex; gap: 1.25rem; align-items: center;">
+                                            <div style="width: 64px; height: 64px; border-radius: 12px; background: #000; border: 1px solid #FFF; color: #FFF; font-weight: 800; font-size: 2rem; display: flex; align-items: center; justify-content: center;">NX</div>
+                                            <div>
+                                                <h4 style="font-size: 1.3rem; color: #FFF;">Lead Full-Stack Operations</h4>
+                                                <p style="font-size: 0.9rem; color: var(--text-muted);">Neuralink • Austin, TX • $200k - $240k</p>
+                                            </div>
+                                        </div>
+                                        <div style="background: rgba(245, 158, 11, 0.1); color: #FCD34D; border: 1px solid #FCD34D; padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 0.85rem; height: fit-content;">88% Match</div>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                            <img src="https://i.pravatar.cc/150?img=47" style="width: 32px; height: 32px; border-radius: 50%; border: 1px solid #FCD34D;" />
+                                            <div>
+                                                <div style="font-size: 0.85rem; color: #FFF; font-weight: 600;">Referred internally by Dr. Sarah Chen ('12)</div>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" style="background: #F59E0B; color: #000; font-weight: 800;">1-Click AI Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mentorship Hub View -->
+            <div class="view-content" id="mentorship-view" style="display: none;">
+                <div class="welcome-banner glass-panel premium-gradient" style="border-left: 4px solid #8B5CF6; min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(139, 92, 246, 0.15) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #A78BFA); -webkit-background-clip: text; background-clip: text; color: transparent;">Mentorship Hub ✨</h2>
+                        <p>AI-driven semantic pathways connecting emerging talent with institutional veterans for accelerated career velocity.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1.5rem; margin-bottom: 0.5rem;">
+                    <div class="bento-card glass-panel" style="flex: 1; display: flex; flex-direction: row; justify-content: space-around; padding: 1.5rem; border-color: rgba(139, 92, 246, 0.3);">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 800; color: #A78BFA;">142</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Elite Mentors</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 800; color: #FFF;">98%</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Satisfaction Rate</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--success);">14 hrs</div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">Avg Reply Time</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <!-- Mentor 1 -->
+                    <div class="bento-card glass-panel" style="padding: 0; overflow: hidden;">
+                        <div style="height: 120px; background: linear-gradient(135deg, rgba(15, 23, 42, 1), rgba(139, 92, 246, 0.4)); position: relative;">
+                            <div style="position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; color: #A78BFA; border: 1px solid #8B5CF6;"><i class="ph-fill ph-circle text-success"></i> Accepting Mentees</div>
+                        </div>
+                        <div style="padding: 0 2rem 2rem 2rem; position: relative; margin-top: -50px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem;">
+                                <div style="position: relative;">
+                                    <img src="https://i.pravatar.cc/150?img=47" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--bg-surface); z-index: 2; position: relative;">
+                                    <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(50%); background: #8B5CF6; color: #FFF; font-size: 0.70rem; font-weight: 800; padding: 2px 10px; border-radius: 12px; z-index: 3;">94% MATCH</div>
+                                </div>
+                            </div>
+                            <h3 style="color: #FFF; font-size: 1.4rem; margin-bottom: 0.25rem;">Dr. Sarah Chen</h3>
+                            <p style="color: #A78BFA; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem;"><i class="ph-fill ph-briefcase"></i> VP Data Science @ Neuralink</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Former Director of AI at Google. Specializes in scalable ML models.</p>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 0.8rem; color: #FFF; font-weight: 600; margin-bottom: 0.5rem;">AI Skill Overlap Matrix</div>
+                                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                                    <div style="width: 94%; height: 100%; background: linear-gradient(90deg, #3B82F6, #8B5CF6);"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.85rem; color: #FFF; font-weight: 600;"><i class="ph-fill ph-calendar"></i> Current Availability</span>
+                                    <span style="font-size: 0.8rem; color: var(--success);">3 Slots Next Week</span>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <div style="padding: 4px 8px; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;">Mon 4PM (PST)</div>
+                                    <div style="padding: 4px 8px; font-size: 0.75rem; border: 1px solid rgba(255,255,255,0.1); border-radius: 4px;">Wed 10AM (PST)</div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary" style="background: #8B5CF6; width: 100%; font-weight: 800;"><i class="ph-fill ph-video-camera"></i> Secure Video Handshake</button>
+                        </div>
+                    </div>
+
+                    <!-- Mentor 2 -->
+                    <div class="bento-card glass-panel" style="padding: 0; overflow: hidden;">
+                        <div style="height: 120px; background: linear-gradient(135deg, rgba(15, 23, 42, 1), rgba(59, 130, 246, 0.4)); position: relative;"></div>
+                        <div style="padding: 0 2rem 2rem 2rem; position: relative; margin-top: -50px;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem;">
+                                <div style="position: relative;">
+                                    <img src="https://i.pravatar.cc/150?img=11" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--bg-surface); z-index: 2; position: relative;">
+                                    <div style="position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) translateY(50%); background: #3B82F6; color: #FFF; font-size: 0.70rem; font-weight: 800; padding: 2px 10px; border-radius: 12px; z-index: 3;">89% MATCH</div>
+                                </div>
+                            </div>
+                            <h3 style="color: #FFF; font-size: 1.4rem; margin-bottom: 0.25rem;">Marcus Johnson</h3>
+                            <p style="color: #60A5FA; font-size: 0.9rem; font-weight: 600; margin-bottom: 1rem;"><i class="ph-fill ph-briefcase"></i> Senior Staff Engineer @ Vercel</p>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Core contributor to Next.js. I help alumni optimize frontend architectures.</p>
+                            
+                            <div style="margin-bottom: 1.5rem;">
+                                <div style="font-size: 0.8rem; color: #FFF; font-weight: 600; margin-bottom: 0.5rem;">AI Skill Overlap Matrix</div>
+                                <div style="height: 6px; background: rgba(255,255,255,0.1); border-radius: 4px;">
+                                    <div style="width: 89%; height: 100%; background: linear-gradient(90deg, #00FFFF, #3B82F6);"></div>
+                                </div>
+                            </div>
+                            
+                            <div style="background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.85rem; color: #FFF; font-weight: 600;"><i class="ph-fill ph-chat-centered-text"></i> Mentee Reviews (42)</span>
+                                    <span style="font-size: 0.8rem; color: #FCD34D;"><i class="ph-fill ph-star"></i> 4.9/5 Average</span>
+                                </div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">"Marcus completely rewired my understanding of SSR." - David ('22)</div>
+                            </div>
+                            <div style="display: flex; gap: 1rem;">
+                                <button class="btn btn-outline" style="border-color: #3B82F6; color: #60A5FA; flex: 1;"><i class="ph-fill ph-calendar-plus"></i> Request Time</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Giving & Endowment View -->
+            <div class="view-content" id="giving-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid var(--brand-accent); min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(245, 158, 11, 0.15) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #FCD34D); -webkit-background-clip: text; background-clip: text; color: transparent;">Giving & Endowment Hub</h2>
+                        <p>Drive institutional multi-generational growth. Track your collective impact seamlessly integrated with Fiat, ERC-20, and SPL token infrastructure.</p>
+                        <div class="banner-actions" style="margin-top: 1.5rem;">
+                            <button class="btn btn-primary" style="background: #F59E0B; color: #000; font-weight: 800;"><i class="ph-fill ph-wallet"></i> Connect Web3 Wallet</button>
+                            <button class="btn btn-outline" style="border-color: #FCD34D; color: #FCD34D;"><i class="ph-fill ph-bank"></i> Secure Wire Protocol</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Top Impact Panel -->
+                    <div class="bento-card glass-panel span-full">
+                        <div class="card-header" style="justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                            <h3><i class="ph-fill ph-chart-line-up icon-accent" style="color: #FCD34D;"></i> Your Philanthropic Impact Matrix</h3>
+                            <button class="btn btn-outline-small"><i class="ph-fill ph-download-simple"></i> Tax-Deductible Receipt (PDF)</button>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+                            <div class="stat-box" style="flex: 1; border-right: 1px solid rgba(255,255,255,0.05);">
+                                <span style="font-size: 3.5rem; font-weight: 800; color: #FCD34D;">$12.5k</span>
+                                <span style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase;">Lifetime Contribution</span>
+                            </div>
+                            <div class="stat-box" style="flex: 1; border-right: 1px solid rgba(255,255,255,0.05); padding-left: 2rem;">
+                                <span style="font-size: 3.5rem; font-weight: 800; color: #FFF;">3</span>
+                                <span style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase;">Scholars Sponsored</span>
+                            </div>
+                            <div class="stat-box" style="flex: 1; padding-left: 2rem;">
+                                <span style="font-size: 3.5rem; font-weight: 800; color: var(--success); display: flex; align-items: baseline;"><i class="ph-fill ph-currency-eth" style="font-size: 2rem; margin-right: 0.5rem;"></i> 2.4</span>
+                                <span style="font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase;">DeFi Yields Generated</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Project Matching -->
+                    <div class="bento-card glass-panel span-2">
+                        <div class="card-header" style="margin-bottom: 1rem;">
+                            <h3><i class="ph-fill ph-cpu icon-accent" style="color: #60A5FA;"></i> AI Recommends Sponsoring</h3>
+                        </div>
+                        
+                        <!-- Project 1 -->
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); margin-bottom: 1.5rem; overflow: hidden;">
+                            <div style="padding: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h4 style="font-size: 1.2rem; color: #FFF;">FutureTech AI Research Lab</h4>
+                                    <span style="background: rgba(34, 197, 94, 0.1); color: var(--success); padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 0.8rem;">98% Vector Match</span>
+                                </div>
+                                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">Based on your current trajectory in Machine Learning, the global heuristics engine strongly advises supporting the new compute clusters.</p>
+                                
+                                <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600;">
+                                    <span>Funding Progress</span>
+                                    <span style="color: var(--brand-accent);">$8.2M / $10M</span>
+                                </div>
+                                <div style="height: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden;">
+                                    <div style="height: 100%; width: 82%; background: linear-gradient(90deg, #FCD34D, var(--success)); box-shadow: 0 0 10px var(--success);"></div>
+                                </div>
+                                
+                                <button class="btn btn-outline" style="border-color: #60A5FA; color: #60A5FA; width: 100%; transition: 0.3s;" onmouseover="this.style.background='#3B82F6'; this.style.color='#FFF';" onmouseout="this.style.background='transparent'; this.style.color='#60A5FA';">Initiate Smart Contract (ETH)</button>
+                            </div>
+                        </div>
+
+                        <!-- Project 2 -->
+                        <div style="background: rgba(0,0,0,0.3); border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); overflow: hidden;">
+                            <div style="padding: 1.5rem;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h4 style="font-size: 1.2rem; color: #FFF;">Undergrad Quantum Scholarship</h4>
+                                    <span style="background: rgba(245, 158, 11, 0.1); color: var(--brand-accent); padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 0.8rem;">81% Vector Match</span>
+                                </div>
+                                <div class="progress-header" style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.85rem; font-weight: 600;">
+                                    <span>Funding Progress</span>
+                                    <span style="color: var(--brand-accent);">$450k / $500k</span>
+                                </div>
+                                <div style="height: 10px; background: rgba(255, 255, 255, 0.1); border-radius: 10px; margin-bottom: 1.5rem; overflow: hidden;">
+                                    <div style="height: 100%; width: 90%; background: linear-gradient(90deg, #F59E0B, #EA580C);"></div>
+                                </div>
+                                <button class="btn btn-outline" style="border-color: #FCD34D; color: #FCD34D; width: 100%;">Donate USDC</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Donor Leaderboard -->
+                    <div class="bento-card glass-panel span-2">
+                        <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; margin-bottom: 1rem;">
+                            <h3><i class="ph-fill ph-trophy icon-accent" style="color: #FCD34D;"></i> Legacy Donor Leaderboard</h3>
+                        </div>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.05); border-radius: 8px; border-left: 2px solid #FCD34D;">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <span style="font-weight: 800; font-size: 1.2rem; color: #FCD34D;">#1</span>
+                                    <img src="https://i.pravatar.cc/150?img=11" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #FCD34D;">
+                                    <div>
+                                        <div style="font-weight: 600; color: #FFF;">Elon Musk ('98)</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">Endowed 2 Physics Labs</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 800; color: var(--success);">$15.0M</div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 8px;">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <span style="font-weight: 800; font-size: 1.2rem; color: #94A3B8;">#2</span>
+                                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #000; display: flex; align-items: center; justify-content: center; font-weight: 800; color: #FFF; border: 1px solid rgba(255,255,255,0.2);">S.H</div>
+                                    <div>
+                                        <div style="font-weight: 600; color: #FFF;">Anonymous Founder</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">DeFi Infrastructure Grant</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 800; color: var(--success);"><i class="ph-fill ph-currency-eth"></i> 1,400 ETH</div>
+                            </div>
+
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.02); border-radius: 8px;">
+                                <div style="display: flex; gap: 1rem; align-items: center;">
+                                    <span style="font-weight: 800; font-size: 1.2rem; color: #B45309;">#3</span>
+                                    <img src="https://i.pravatar.cc/150?img=47" style="width: 40px; height: 40px; border-radius: 50%; border: 1px solid #B45309;">
+                                    <div>
+                                        <div style="font-weight: 600; color: #FFF;">Dr. Sarah Chen ('12)</div>
+                                        <div style="font-size: 0.8rem; color: var(--text-muted);">AI Compute Sponsorship</div>
+                                    </div>
+                                </div>
+                                <div style="font-weight: 800; color: var(--success);">$2.5M</div>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem;">
+                                <span style="font-size: 0.9rem; color: var(--text-muted);">You are currently ranked <span style="color: #FFF; font-weight: 800;">#412</span> in the Master Node.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Records View -->
+            <div class="view-content" id="records-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid var(--success); min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(16, 185, 129, 0.15) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, var(--success)); -webkit-background-clip: text; background-clip: text; color: transparent;">Quantum Records & Ledger</h2>
+                        <p>Access your blockchain-verified graduation transcripts. Upload external certificates for absolute DeepVision™ AI validation and cryptographic hashing.</p>
+                        <div class="banner-actions" style="margin-top: 1.5rem;">
+                            <button class="btn btn-primary" style="background: var(--success); color: #000; font-weight: 800;"><i class="ph-fill ph-file-arrow-down"></i> Download Master Archive (.zip)</button>
+                            <button class="btn btn-outline" style="border-color: var(--success); color: var(--success);"><i class="ph-fill ph-share-network"></i> Generate Public Node Link</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- File Picker Area -->
+                    <div class="bento-card glass-panel span-full">
+                        <div class="card-header" style="justify-content: space-between;">
+                            <h3><i class="ph-fill ph-file-arrow-up icon-accent" style="color:var(--success);"></i> DeepVision™ Sandbox Environment</h3>
+                            <button class="btn btn-outline-small" style="font-size: 0.75rem;"><i class="ph-fill ph-book-open-text"></i> DeepVision Config Docs</button>
+                        </div>
+                        <div class="card-body">
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Configure the neural inference engine to OCR and extract credentials from any uploaded visual payload, instantly synchronizing your global ranking metadata.</p>
+                            
+                            <div class="file-drop-zone" style="border: 2px dashed rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 4rem 2rem; text-align: center; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(16, 185, 129, 0.05) 100%);" onmouseover="this.style.borderColor='var(--success)'; this.querySelector('.drop-zone-glow').style.boxShadow='inset 0 0 50px rgba(16, 185, 129, 0.2)'" onmouseout="this.style.borderColor='rgba(16, 185, 129, 0.4)'; this.querySelector('.drop-zone-glow').style.boxShadow='inset 0 0 30px rgba(16, 185, 129, 0)'">
+                                <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; box-shadow: inset 0 0 30px rgba(16, 185, 129, 0); transition: all 0.3s ease;" class="drop-zone-glow"></div>
+                                
+                                <div style="position: relative; z-index: 2;">
+                                    <div style="background: rgba(16, 185, 129, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto; border: 1px solid rgba(16, 185, 129, 0.3);">
+                                        <i class="ph-fill ph-cloud-arrow-up" style="font-size: 2.5rem; color: var(--success);"></i>
+                                    </div>
+                                    <h4 style="color: #FFF; font-size: 1.4rem; margin-bottom: 0.5rem; text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);">Target Drop Zone</h4>
+                                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">Drag & drop raw nodes (PDF, JPG, PNG) to begin indexing</p>
+                                    <input type="file" style="display: none;" id="deepvision-upload" accept=".pdf, .jpg, .jpeg, .png">
+                                    <button class="btn btn-primary" style="background: var(--success); color: #000; font-weight: 800; padding: 0.75rem 2.5rem; border-radius: 20px;" onclick="document.getElementById('deepvision-upload').click()">Browse Local Storage</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Verified Tracking Table -->
+                    <div class="bento-card glass-panel span-full">
+                        <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1.5rem; margin-bottom: 1.5rem;">
+                            <div style="display: flex; gap: 1rem; align-items: center;">
+                                <h3><i class="ph-fill ph-certificate icon-accent" style="color:var(--success);"></i> Core Cryptographic Ledger</h3>
+                                <div style="background: rgba(16, 185, 129, 0.1); padding: 4px 12px; border-radius: 12px; color: var(--success); font-size: 0.75rem; border: 1px solid rgba(16, 185, 129, 0.3);"><i class="ph-fill ph-circle"></i> Node Syncing Live</div>
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table class="data-table" style="width: 100%; border-collapse: separate; border-spacing: 0 0.5rem;">
+                                <thead>
+                                    <tr style="text-align: left; color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">
+                                        <th style="padding: 1rem;">Protocol Payload</th>
+                                        <th style="padding: 1rem;">SHA-256 Hash</th>
+                                        <th style="padding: 1rem;">Status Vector</th>
+                                        <th style="padding: 1rem;">Timestamp</th>
+                                        <th style="padding: 1rem; text-align: right;">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="background: rgba(255,255,255,0.02); transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+                                        <td style="padding: 1rem; border-radius: 8px 0 0 8px;">
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <i class="ph-fill ph-file-pdf" style="font-size: 1.5rem; color: #EF4444;"></i>
+                                                <div>
+                                                    <div style="color: #FFF; font-weight: 600;">BSc. Computer Science (Transcript)</div>
+                                                    <div style="color: var(--text-muted); font-size: 0.8rem;">Official Gen-1 Diploma Protocol</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="padding: 1rem; font-family: monospace; color: var(--text-muted); font-size: 0.85rem;">0x7a8...4f1c</td>
+                                        <td style="padding: 1rem;"><span style="background:rgba(16, 185, 129, 0.1); padding: 4px 10px; border-radius: 6px; color: var(--success); border: 1px solid var(--success); font-size: 0.8rem; font-weight: 600;"><i class="ph-fill ph-shield-check"></i> Network Verified</span></td>
+                                        <td style="padding: 1rem; color: var(--text-muted); font-size: 0.9rem;">Oct 12, 2026</td>
+                                        <td style="padding: 1rem; text-align: right; border-radius: 0 8px 8px 0;"><button class="btn btn-outline-small" style="color:var(--success); border-color:var(--success);"><i class="ph-fill ph-download-simple"></i> Extract Node</button></td>
+                                    </tr>
+
+                                    <tr style="background: rgba(255,255,255,0.02); transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+                                        <td style="padding: 1rem; border-radius: 8px 0 0 8px;">
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <i class="ph-fill ph-file-doc" style="font-size: 1.5rem; color: #3B82F6;"></i>
+                                                <div>
+                                                    <div style="color: #FFF; font-weight: 600;">Physical Protocol (Gold Seal Edition)</div>
+                                                    <div style="color: var(--text-muted); font-size: 0.8rem;">Requires FedEx Relay Endpoint</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="padding: 1rem; font-family: monospace; color: var(--text-muted); font-size: 0.85rem;">[PENDING_KEY]</td>
+                                        <td style="padding: 1rem;"><span style="background:rgba(245, 158, 11, 0.1); padding: 4px 10px; border-radius: 6px; color: var(--brand-accent); border: 1px solid var(--brand-accent); font-size: 0.8rem; font-weight: 600;"><i class="ph-fill ph-truck"></i> In Transit (FedEx)</span></td>
+                                        <td style="padding: 1rem; color: var(--text-muted); font-size: 0.9rem;">Oct 15, 2026</td>
+                                        <td style="padding: 1rem; text-align: right; border-radius: 0 8px 8px 0;"><button class="btn btn-outline-small" style="opacity:0.6; cursor:not-allowed;" disabled><i class="ph-fill ph-lock-key"></i> Trace Endpoint</button></td>
+                                    </tr>
+
+                                    <tr style="background: rgba(255,255,255,0.02); transition: 0.3s;" onmouseover="this.style.background='rgba(255,255,255,0.05)'" onmouseout="this.style.background='rgba(255,255,255,0.02)'">
+                                        <td style="padding: 1rem; border-radius: 8px 0 0 8px;">
+                                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                                <i class="ph-fill ph-image" style="font-size: 1.5rem; color: #10B981;"></i>
+                                                <div>
+                                                    <div style="color: #FFF; font-weight: 600;">Coursera ML Advanced Architect</div>
+                                                    <div style="color: var(--text-muted); font-size: 0.8rem;">User Uploaded Visual Node</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td style="padding: 1rem; font-family: monospace; color: var(--text-muted); font-size: 0.85rem;">0x3b2...11ff</td>
+                                        <td style="padding: 1rem;"><span style="background:rgba(59, 130, 246, 0.1); padding: 4px 10px; border-radius: 6px; color: #60A5FA; border: 1px solid #3B82F6; font-size: 0.8rem; font-weight: 600;"><i class="ph-fill ph-spinner-gap" style="animation: spin 1s linear infinite;"></i> DeepVision OCR</span></td>
+                                        <td style="padding: 1rem; color: var(--text-muted); font-size: 0.9rem;">Just Now</td>
+                                        <td style="padding: 1rem; text-align: right; border-radius: 0 8px 8px 0;"><button class="btn btn-outline-small" style="color:#60A5FA; border-color:#3B82F6;"><i class="ph-fill ph-x"></i> Interrupt Sequence</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Sync Engine View -->
+            <div class="view-content" id="engine-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid var(--brand-primary); min-height: 140px; background: linear-gradient(135deg, rgba(30, 41, 59, 0.4) 0%, rgba(59, 130, 246, 0.1) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #60A5FA); -webkit-background-clip: text; background-clip: text; color: transparent;">Global Master Data Hub Integrator</h2>
+                        <p>Keep your professional trajectory synchronized natively. Architected for live zero-latency MySQL, Redshift, and GraphQL backend integrations.</p>
+                        <div class="banner-actions" style="margin-top: 1.5rem;">
+                            <button class="btn btn-primary" style="background: var(--brand-primary); color: #FFF; font-weight: 800; border: none; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);"><i class="ph-fill ph-arrows-clockwise"></i> Force Full DB Sync</button>
+                            <button class="btn btn-outline" style="border-color: #60A5FA; color: #60A5FA;"><i class="ph-fill ph-code"></i> View Post Hook Logs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form set up with Action capable of reaching a backend Server -->
+                <form id="sql-sync-form" action="/api/alumni/sync" method="POST" style="width: 100%; display: flex; flex-direction: column; gap: 1.5rem;" onsubmit="handleSqlSync(event)">
+                    <div class="bento-grid">
+                        
+                        <!-- Server Diagnostic Block -->
+                        <div class="bento-card glass-panel span-full">
+                            <div class="card-header" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem; margin-bottom: 1rem;">
+                                <h3><i class="ph-fill ph-hard-drives icon-accent" style="color: #60A5FA;"></i> Network Cluster Health</h3>
+                                <div style="display:flex; gap: 0.5rem; align-items:center; font-size: 0.8rem; color: var(--success);"><i class="ph-fill ph-check-circle"></i> ALL SYSTEMS OPERATIONAL</div>
+                            </div>
+                            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                    <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Primary SQL Instance</div>
+                                    <div style="font-weight: 800; font-size: 1.2rem; color: #FFF;">ms_alumni_db_prod</div>
+                                    <div style="font-size: 0.75rem; color: var(--success); margin-top: 0.5rem;"><i class="ph-fill ph-wifi-high"></i> 14ms Ping</div>
+                                </div>
+                                <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                    <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Nexus AI Cluster</div>
+                                    <div style="font-weight: 800; font-size: 1.2rem; color: #FFF;">DeepVision OCR Node 4</div>
+                                    <div style="font-size: 0.75rem; color: #FCD34D; margin-top: 0.5rem;"><i class="ph-fill ph-cpu"></i> 72% Load Utilization</div>
+                                </div>
+                                <div style="flex: 1; min-width: 150px; background: rgba(0,0,0,0.3); padding: 1rem; border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);">
+                                    <div style="color: var(--text-muted); font-size: 0.8rem; margin-bottom: 0.5rem;">Blockchain Layer</div>
+                                    <div style="font-weight: 800; font-size: 1.2rem; color: #FFF;">ETH Mainnet Gateway</div>
+                                    <div style="font-size: 0.75rem; color: var(--success); margin-top: 0.5rem;"><i class="ph-fill ph-link"></i> Blocks Synced</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Career Trajectory Mutator -->
+                        <div class="bento-card glass-panel span-2">
+                            <div class="card-header" style="justify-content: space-between;">
+                                <h3><i class="ph-fill ph-buildings icon-accent" style="color: var(--brand-primary);"></i> Node Trajectory Matrix</h3>
+                                <button type="button" class="btn btn-outline-small" style="font-size: 0.75rem;"><i class="ph-fill ph-linkedin-logo"></i> Scrape LinkedIn Cache</button>
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Inject core changes directly into the central master topology via secure SQL formatting blocks.</p>
+                                
+                                <div class="sql-form-group">
+                                    <label style="color: #60A5FA; font-weight: 600;">Root Entity Organization [varchar(255)]</label>
+                                    <input type="text" name="company" class="sql-input" placeholder="e.g. OpenAI, SpaceX, Palantir..." required>
+                                </div>
+                                <div class="sql-form-group" style="margin-top: 1.25rem;">
+                                    <label style="color: #60A5FA; font-weight: 600;">Node Designation [varchar(128)]</label>
+                                    <input type="text" name="role" class="sql-input" placeholder="e.g. Lead Machine Learning Architect" required>
+                                </div>
+                                <div style="display: flex; gap: 1rem; margin-top: 1.25rem; flex-wrap: wrap;">
+                                    <div class="sql-form-group" style="flex:1; min-width:150px;">
+                                        <label style="color: #60A5FA; font-weight: 600;">Epoch Start [int(4)]</label>
+                                        <select name="start_year" class="sql-input" required>
+                                            <option value="" disabled selected>Temporal Select...</option>
+                                            <option value="2020">2020</option>
+                                            <option value="2021">2021</option>
+                                            <option value="2022">2022</option>
+                                            <option value="2023">2023</option>
+                                            <option value="2024">2024</option>
+                                            <option value="2025">Current (2025)</option>
+                                            <option value="2026">2026</option>
+                                        </select>
+                                    </div>
+                                    <div class="sql-form-group" style="flex:1; min-width:150px;">
+                                        <label style="color: #60A5FA; font-weight: 600;">Cluster Sector [ENUM]</label>
+                                        <select name="industry" class="sql-input" required>
+                                            <option value="" disabled selected>Sector Scan...</option>
+                                            <option value="technology">Deep Tech / AI Inference</option>
+                                            <option value="finance">Quantitative Finance & DeFi</option>
+                                            <option value="medical">Biotech & Neuralink</option>
+                                            <option value="startup">Venture Backed Founder Node</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Institutional Engagement Block -->
+                        <div class="bento-card glass-panel span-2">
+                            <div class="card-header">
+                                <h3><i class="ph-fill ph-handshake icon-accent" style="color: #A78BFA;"></i> Ecosystem Hook Invocation</h3>
+                            </div>
+                            <div class="card-body">
+                                <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem;">Declare availability protocols for AI-driven mentorship matching and event pooling.</p>
+                                
+                                <div class="sql-form-group">
+                                    <label style="color: #A78BFA; font-weight: 600;">Engagement Procedure Vector</label>
+                                    <select name="event_interest" class="sql-input" style="border-color: rgba(167, 139, 250, 0.3);" required>
+                                        <option value="" disabled selected>Select Protocol...</option>
+                                        <option value="guest_lecturer">EXECUTE: Master Guest Lecturer</option>
+                                        <option value="hackathon_judge">EXECUTE: Advanced Hackathon Judge</option>
+                                        <option value="career_fair">EXECUTE: Corporate Representation Node</option>
+                                        <option value="mentor">BIND: Join 1-on-1 Mentorship Action Pool</option>
+                                    </select>
+                                </div>
+                                <div class="sql-form-group" style="margin-top: 1.25rem;">
+                                    <label style="color: #A78BFA; font-weight: 600;">Bandwidth Allocation (Next 6 Epochs)</label>
+                                    <div style="display: flex; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap;">
+                                        <label class="radio-label" style="border: 1px solid rgba(167, 139, 250, 0.3); padding: 0.5rem; border-radius: 6px; cursor: pointer;"><input type="radio" name="availability" value="high"> Maximum Compute (Weekly)</label>
+                                        <label class="radio-label" style="border: 1px solid rgba(167, 139, 250, 0.3); padding: 0.5rem; border-radius: 6px; cursor: pointer; background: rgba(167, 139, 250, 0.1);"><input type="radio" name="availability" value="medium" checked> Standard (Monthly)</label>
+                                        <label class="radio-label" style="border: 1px solid rgba(167, 139, 250, 0.3); padding: 0.5rem; border-radius: 6px; cursor: pointer;"><input type="radio" name="availability" value="low"> Restricted (Annually)</label>
+                                    </div>
+                                </div>
+                                <div class="sql-form-group" style="margin-top: 1.25rem;">
+                                    <label style="color: #A78BFA; font-weight: 600;">Custom BLOB Payload (Bio)</label>
+                                    <textarea name="bio_notes" class="sql-input" rows="2" placeholder="Inject custom JSON or pure raw text biography strings here..." style="resize: none; border-color: rgba(167, 139, 250, 0.3);"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Webhook Live Stream Preview -->
+                        <div class="bento-card glass-panel span-full" style="background: rgba(0,0,0,0.4);">
+                            <div class="card-header" style="justify-content: space-between;">
+                                <h3><i class="ph-fill ph-terminal-window icon-accent" style="color: #3B82F6;"></i> Integration Log Preview</h3>
+                            </div>
+                            <div style="background: #0F172A; border-radius: 8px; padding: 1rem; font-family: 'Courier New', monospace; font-size: 0.8rem; border: 1px solid rgba(59, 130, 246, 0.3); height: 120px; overflow-y: hidden; position: relative;">
+                                <div style="color: var(--success); margin-bottom: 0.25rem;">[0x01A] INFO: Pre-flight check successful...</div>
+                                <div style="color: #94A3B8; margin-bottom: 0.25rem;">[0x01B] POLLING: Synchronizing LinkedIn Graph API... (200 OK)</div>
+                                <div style="color: #FCD34D; margin-bottom: 0.25rem;">[0x01C] WARN: Avatar mismatch detected. Scheduled for DeepVision manual parse.</div>
+                                <div style="color: #FFF;"><span class="cursor" style="display:inline-block; width:8px; height:12px; background:#3B82F6; animation: blink 1s step-end infinite;"></span></div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Command Payload -->
+                        <div class="bento-card glass-panel span-full" style="display:flex; justify-content: flex-end; align-items: center; padding: 1.5rem 2rem; background: rgba(59, 130, 246, 0.05); border: 1px solid rgba(59, 130, 246, 0.2); box-shadow: inset 0 0 30px rgba(59, 130, 246, 0.05);">
+                            <span style="color: var(--brand-primary); font-size: 0.85rem; margin-right: auto; display: flex; align-items: center; gap: 0.5rem;"><i class="ph-fill ph-database" style="font-size: 1.2rem;"></i> Ready to POST Data Payload. Connection secure.</span>
+                            <button type="submit" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.2rem; box-shadow: 0 0 25px rgba(59, 130, 246, 0.4); text-transform: uppercase; letter-spacing: 1px;">
+                                <i class="ph-fill ph-cloud-arrow-up"></i> Execute Node Sync
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Nexus Pro Membership View -->
+            <div class="view-content" id="membership-view" style="display: none;">
+                <div class="welcome-banner glass-panel premium-gradient" style="border-left: 4px solid var(--brand-accent); min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(245, 158, 11, 0.15) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #FCD34D); -webkit-background-clip: text; background-clip: text; color: transparent;">Nexus Pro Subscription ✨</h2>
+                        <p>Unlock the 10,000x potential of your network. Prioritized compute, automated opportunity scraping, and unlimited DeepVision telemetry.</p>
+                    </div>
+                </div>
+
+                <div class="bento-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <!-- Base Tier -->
+                    <div class="bento-card glass-panel" style="opacity: 0.8;">
+                        <div class="card-header" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+                            <h3 style="color: var(--text-muted);">Standard Alumni</h3>
+                            <span style="font-size: 2rem; font-weight: 800; color: #FFF;">Free</span>
+                        </div>
+                        <div class="card-body" style="padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 2rem;">
+                                <li><i class="ph ph-check" style="color: var(--success); margin-right: 0.5rem;"></i> Ecosystem Dashboard Access</li>
+                                <li><i class="ph ph-check" style="color: var(--success); margin-right: 0.5rem;"></i> Mentorship Viewing</li>
+                                <li><i class="ph ph-check" style="color: var(--success); margin-right: 0.5rem;"></i> Standard Job Board</li>
+                                <li><i class="ph ph-x" style="color: #EF4444; margin-right: 0.5rem;"></i> No AI Assistant Input</li>
+                            </ul>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: auto;" disabled>Current Plan</button>
+                        </div>
+                    </div>
+
+                    <!-- Pro Tier -->
+                    <div class="bento-card glass-panel" style="transform: scale(1.05); border-color: var(--brand-accent); box-shadow: 0 0 30px rgba(245, 158, 11, 0.2); z-index: 10;">
+                        <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--brand-accent); color: #000; padding: 2px 12px; border-radius: 12px; font-weight: 800; font-size: 0.75rem;">MOST POPULAR</div>
+                        <div class="card-header" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+                            <h3 style="color: var(--brand-accent);"><i class="ph-fill ph-crown"></i> Pro Networker</h3>
+                            <span style="font-size: 2.5rem; font-weight: 800; color: #FFF;">$29<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></span>
+                        </div>
+                        <div class="card-body" style="padding-top: 1rem; border-top: 1px solid rgba(245, 158, 11, 0.2);">
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.95rem; margin-bottom: 2rem;">
+                                <li><i class="ph ph-check-circle" style="color: var(--brand-accent); margin-right: 0.5rem;"></i> <strong>Unlimited Nexus AI Prompts</strong></li>
+                                <li><i class="ph ph-check-circle" style="color: var(--brand-accent); margin-right: 0.5rem;"></i> Target Company Referrals</li>
+                                <li><i class="ph ph-check-circle" style="color: var(--brand-accent); margin-right: 0.5rem;"></i> Priority Event Registration</li>
+                                <li><i class="ph ph-check-circle" style="color: var(--brand-accent); margin-right: 0.5rem;"></i> DeepVision File Parsing Config</li>
+                            </ul>
+                            <button class="btn btn-primary" style="width: 100%; margin-top: auto; background: var(--brand-accent); color: #000; font-weight: 800; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.4);">Upgrade to Pro</button>
+                        </div>
+                    </div>
+
+                    <!-- Elite Tier -->
+                    <div class="bento-card glass-panel">
+                        <div class="card-header" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+                            <h3 style="color: #A78BFA;"><i class="ph-fill ph-rocket"></i> Elite Founder</h3>
+                            <span style="font-size: 2rem; font-weight: 800; color: #FFF;">$99<span style="font-size: 1rem; color: var(--text-muted);">/mo</span></span>
+                        </div>
+                        <div class="card-body" style="padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.05);">
+                            <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; font-size: 0.9rem; margin-bottom: 2rem;">
+                                <li><i class="ph-fill ph-star" style="color: #A78BFA; margin-right: 0.5rem;"></i> Everything in Pro</li>
+                                <li><i class="ph-fill ph-star" style="color: #A78BFA; margin-right: 0.5rem;"></i> Hire Alumni (Recruiter Dashboard)</li>
+                                <li><i class="ph-fill ph-star" style="color: #A78BFA; margin-right: 0.5rem;"></i> Global Heuristics Analytics</li>
+                                <li><i class="ph-fill ph-star" style="color: #A78BFA; margin-right: 0.5rem;"></i> Custom API Webhook Integrations</li>
+                            </ul>
+                            <button class="btn btn-secondary" style="width: 100%; margin-top: auto; border-color: #A78BFA; color: #A78BFA;">Contact Sales</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Matrix Config View -->
+            <div class="view-content" id="aiconfig-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid #00FFFF; min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(0, 255, 255, 0.1) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, #00FFFF); -webkit-background-clip: text; background-clip: text; color: transparent;">AI Engine Matrix</h2>
+                        <p>Configure the 10,000x Nexus Neural Net parameters. Adjust inference styling, parsing limits, and master override toggles directly.</p>
+                    </div>
+                </div>
+
+                <div class="bento-grid">
+                    <div class="bento-card glass-panel span-2">
+                        <div class="card-header">
+                            <h3><i class="ph-fill ph-cpu icon-accent" style="color: #00FFFF;"></i> Core Systems</h3>
+                        </div>
+                        <div class="card-body">
+                            <!-- Toggle: DeepVision -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <div>
+                                    <h4 style="margin-bottom: 0.25rem;">DeepVision Image Parsing</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Allow the AI to OCR and scrub visual payloads uploaded via the chat.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <!-- Toggle: Job Auto-scrape -->
+                            <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <div>
+                                    <h4 style="margin-bottom: 0.25rem;">Background Trajectory Scraping</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Silently scan GitHub and LinkedIn nodes to pre-compute your match scores.</p>
+                                </div>
+                                <label class="switch">
+                                    <input type="checkbox" checked>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                            <!-- Range Slider: Tone -->
+                            <div style="padding: 1rem 0;">
+                                <h4 style="margin-bottom: 0.5rem;">AI Persona Inference Tone</h4>
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Strictly Professional</span>
+                                    <input type="range" min="1" max="100" value="75" class="ai-range-slider" style="flex: 1;">
+                                    <span style="font-size: 0.75rem; color: var(--brand-accent);">10,000x Hacker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bento-card glass-panel span-2" style="background: rgba(239, 68, 68, 0.05); border: 1px solid rgba(239, 68, 68, 0.2);">
+                        <div class="card-header">
+                            <h3 style="color: #EF4444;"><i class="ph-fill ph-warning-circle"></i> Matrix Override (Kill Switch)</h3>
+                        </div>
+                        <div class="card-body" style="justify-content: center; align-items: center; text-align: center;">
+                            <p style="margin-bottom: 1.5rem; font-size: 0.95rem;">Disabling the master Nexus Core suppresses all global floating Orbs and interrupts neural net connectivity ecosystem-wide for your session.</p>
+                            <button id="ai-kill-switch-btn" class="btn btn-outline-small" style="padding: 0.75rem 2rem; color: #EF4444; border-color: #EF4444; display: flex; align-items: center; gap: 0.5rem; margin: 0 auto; transition: all 0.3s ease;">
+                                <i class="ph-fill ph-power"></i> <span id="kill-switch-text">Disable Nexus AI</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ecosystem Analytics View -->
+            <div class="view-content" id="analytics-view" style="display: none;">
+                <div class="welcome-banner glass-panel" style="border-left: 4px solid var(--success); min-height: 140px; background: linear-gradient(135deg, rgba(8, 20, 50, 0.9) 0%, rgba(16, 185, 129, 0.1) 100%);">
+                    <div class="banner-content">
+                        <h2 style="background: linear-gradient(to right, #FFF, var(--success)); -webkit-background-clip: text; background-clip: text; color: transparent;">Global Analytics Telemetry</h2>
+                        <p>Live metrics harvested by the AI Engine representing the health, placement, and success ratios of your 15,000 active alumni.</p>
+                    </div>
+                </div>
+
+                <div class="bento-grid">
+                    <div class="bento-card glass-panel span-full">
+                        <div class="card-header">
+                            <h3><i class="ph-fill ph-globe-hemisphere-west icon-accent" style="color: var(--success);"></i> Live Heuristics</h3>
+                        </div>
+                        <div class="card-body" style="display: flex; gap: 2rem; flex-wrap: wrap;">
+                            <div class="stat-circle" style="background: conic-gradient(var(--success) 88%, rgba(255, 255, 255, 0.1) 0);">
+                                <div class="circle-inner">
+                                    <span class="stat-num" style="font-size: 1.75rem;">88%</span>
+                                    <span class="stat-label">Employment Rate</span>
+                                </div>
+                            </div>
+                            <div class="stat-circle" style="background: conic-gradient(#3B82F6 45%, rgba(255, 255, 255, 0.1) 0);">
+                                <div class="circle-inner">
+                                    <span class="stat-num" style="font-size: 1.75rem;">$145k</span>
+                                    <span class="stat-label">Avg Comp (USD)</span>
+                                </div>
+                            </div>
+                            <div class="stat-circle" style="background: conic-gradient(#8B5CF6 72%, rgba(255, 255, 255, 0.1) 0);">
+                                <div class="circle-inner">
+                                    <span class="stat-num" style="font-size: 1.75rem;">12.4k</span>
+                                    <span class="stat-label">Active Users</span>
+                                </div>
+                            </div>
+                            <div class="stat-circle" style="background: conic-gradient(#F59E0B 98%, rgba(255, 255, 255, 0.1) 0);">
+                                <div class="circle-inner">
+                                    <span class="stat-num" style="font-size: 1.75rem;">98.2%</span>
+                                    <span class="stat-label">Server Health</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preloader / Sync Overlay -->
+            <div class="sync-overlay" id="sync-overlay" style="display: none;">
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <h3>Syncing with LinkedIn...</h3>
+                    <p>Updating career trajectory and parsing skills.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Nexus AI Core Assistant Triggers & Interface -->
+    
+    <!-- AI Triggger Button -->
+    <button id="ai-trigger-btn" class="ai-trigger-btn" title="Activating Nexus AI Core">
+        <div class="ai-orb">
+            <div class="ai-orb-ring r1"></div>
+            <div class="ai-orb-ring r2"></div>
+            <span class="ai-orb-text">AI</span>
+        </div>
+    </button>
+
+    <!-- AI Center Floating Modal -->
+    <div id="ai-modal-overlay" class="ai-modal-overlay">
+        <div class="ai-modal-container glass-panel">
+            
+            <!-- Header -->
+            <div class="ai-header">
+                <div class="ai-branding">
+                    <div class="ai-icon-wrap">
+                        <i class="ph-fill ph-brain"></i>
+                        <div class="status-dot"></div>
+                    </div>
+                    <div>
+                        <h3>Nexus AI Core</h3>
+                        <p>10,000x Algorithmic Intelligence</p>
+                    </div>
+                </div>
+                <button id="ai-close-btn" class="ai-close-btn"><i class="ph ph-x"></i></button>
+            </div>
+
+            <!-- Chat Area -->
+            <div class="ai-chat-viewport" id="ai-chat-viewport">
+                <!-- Greeting Message -->
+                <div class="ai-message system-msg">
+                    <span><i class="ph ph-shield-check"></i> Secure Quantum Encryption Active.</span>
+                </div>
+                <div class="ai-message ai-bubble">
+                    <div class="ai-avatar"><i class="ph-fill ph-robot"></i></div>
+                    <div class="ai-bubble-content">
+                        Gretings, Master. I am the Nexus AI Core, operating at 10,000x capacity. I am fully integrated into the Alumni Management System. How may I assist your trajectory today?
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input / Attachment Area -->
+            <div class="ai-input-zone">
+                <!-- Preview Zone -->
+                <div id="ai-attachment-preview" class="ai-attachment-preview hidden">
+                    <img id="ai-preview-img" src="" alt="Attachment Preview" />
+                    <button id="ai-remove-attachment" class="ai-remove-attachment"><i class="ph ph-x-circle"></i></button>
+                </div>
+                
+                <div class="ai-input-wrapper">
+                    <!-- Hidden file input for mock upload -->
+                    <input type="file" id="ai-file-input" accept="image/*, .pdf, .docx, .txt" style="display: none;" />
+                    
+                    <button class="icon-btn-small upload-btn" id="ai-upload-btn" title="Attach Master File">
+                        <i class="ph ph-paperclip"></i>
+                    </button>
+                    
+                    <textarea id="ai-chat-input" placeholder="Query the AI..." rows="1" maxlength="500"></textarea>
+                    
+                    <button class="ai-send-btn hidden" id="ai-send-btn">
+                        <i class="ph-fill ph-paper-plane-right"></i>
+                    </button>
+                </div>
+                <div class="ai-footer-note">
+                    <p>Powered by Next-Gen Neural Nets. Press <span>↵ Enter</span> to send.</p>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

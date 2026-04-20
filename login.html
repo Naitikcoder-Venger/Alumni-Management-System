@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALUMNI | Global Authentication alumini_logo</title>
+    <!-- Brand Favicon -->
+    <link rel="icon" type="image/png" href="alumini_logo.png">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+
+<body>
+    <!-- Immersive Cinematic Video Background -->
+    <div class="video-container">
+        <video autoplay muted loop playsinline id="bg-video">
+            <source src="alumini_bg.mp4" type="video/mp4">
+            <!-- Fallback text just in case -->
+            Your browser does not support the video tag.
+        </video>
+        <!-- Overlay for readability & high-tech atmosphere -->
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Top Left Identity -->
+    <div class="logo-wrapper">
+        <div class="sparkle-logo-wrap">
+            <img src="alumini_logo.png" alt="Alumni Management System Logo" class="main-logo">
+            <div class="sparkle s1"></div>
+            <div class="sparkle s2"></div>
+            <div class="sparkle s3"></div>
+        </div>
+        <div class="brand-text">
+            <h1 class="logo-text">ALUMNI</h1>
+            <p class="brand-subtext">MANAGEMENT SYSTEM</p>
+        </div>
+    </div>
+
+    <!-- Main Authentication View -->
+    <div class="auth-container">
+
+        <!-- Premium Glassmorphism Authentication Panel -->
+        <div class="auth-card glass-panel">
+
+            <!-- Dynamic Form Toggle -->
+            <div class="tab-container">
+                <button class="tab active" onclick="switchTab('login')">Access Portal</button>
+                <button class="tab" onclick="switchTab('signup')">Register</button>
+            </div>
+
+            <!-- Login Form Module -->
+            <form id="login-form" class="auth-form active-form" onsubmit="handleAuth(event, 'login')">
+                <div class="input-group">
+                    <i class="ph ph-envelope"></i>
+                    <input type="email" placeholder="Institutional Email" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" placeholder="Passcode / Key" required>
+                </div>
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox"> <span>Retain session (Remember Me)</span>
+                    </label>
+                    <a href="#" class="forgot-link">Forgot Password?</a>
+                </div>
+                <!-- Submit action triggers entry to the Dashboard -->
+                <button type="submit" class="auth-btn">Initialize Connection <i class="ph ph-arrow-right"></i></button>
+
+                <div class="sso-divider">
+                    <span>OR CONNECT VIA</span>
+                </div>
+
+                <button type="button" class="sso-btn linkedin-btn"
+                    onclick="window.location.href='https://www.linkedin.com'">
+                    <i class="ph-fill ph-linkedin-logo"></i> Single Sign-On (SSO)
+                </button>
+            </form>
+
+            <!-- Sign Up Form Module -->
+            <form id="signup-form" class="auth-form" onsubmit="handleAuth(event, 'signup')">
+                <div class="input-group">
+                    <i class="ph ph-user"></i>
+                    <input type="text" placeholder="Full Registered Name" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-envelope"></i>
+                    <input type="email" placeholder="Institutional Email (.edu/.org)" required>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-books"></i>
+                    <select required id="signup-stream">
+                        <option value="" disabled selected>Select Academic Stream...</option>
+                        <option value="Engineering">Engineering & Technology</option>
+                        <option value="Science">Basic & Applied Sciences</option>
+                        <option value="Business">Business & Management</option>
+                        <option value="Arts">Humanities, Arts & Design</option>
+                        <option value="Medical">Medical & Healthcare</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-calendar-star"></i>
+                    <select required id="signup-batch">
+                        <option value="" disabled selected>Select Batch Year...</option>
+                        <option value="2005-2009">2005 - 2009</option>
+                        <option value="2006-2010">2006 - 2010</option>
+                        <option value="2007-2011">2007 - 2011</option>
+                        <option value="2008-2012">2008 - 2012</option>
+                        <option value="2009-2013">2009 - 2013</option>
+                        <option value="2010-2014">2010 - 2014</option>
+                        <option value="2011-2015">2011 - 2015</option>
+                        <option value="2012-2016">2012 - 2016</option>
+                        <option value="2013-2017">2013 - 2017</option>
+                        <option value="2014-2018">2014 - 2018</option>
+                        <option value="2015-2019">2015 - 2019</option>
+                        <option value="2016-2020">2016 - 2020</option>
+                        <option value="2017-2021">2017 - 2021</option>
+                        <option value="2018-2022">2018 - 2022</option>
+                        <option value="2019-2023">2019 - 2023</option>
+                        <option value="2020-2024">2020 - 2024</option>
+                        <option value="2021-2025">2021 - 2025</option>
+                        <option value="2022 - 2026">2022 - 2026</option>
+                        <option value="2023 - 2027">2023 - 2027</option>
+                        <option value="2024 - 2028">2024 - 2028</option>
+                        <option value="2025 - 2029">2025 - 2029</option>
+                        <option value="2026 - 2030">2026 - 2030</option>
+                    </select>
+
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-identification-card"></i>
+                    <select required>
+                        <option value="" disabled selected>Select clear designation...</option>
+                        <option value="student">Current Enrolled Student</option>
+                        <option value="alumni">Graduated Alumni</option>
+                        <option value="faculty">Faculty / Administration</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <i class="ph ph-lock-key"></i>
+                    <input type="password" placeholder="Create Secure Passcode" required autocomplete="new-password">
+                </div>
+                <!-- Submit action triggers entry to the Dashboard -->
+                <button type="submit" class="auth-btn">Construct Identity <i class="ph ph-user-plus"></i></button>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Client Script to handle routing and animations -->
+    <script src="login.js"></script>
+</body>
+
+</html>

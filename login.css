@@ -1,0 +1,469 @@
+/* =========================================================================
+   NEXUS ALUMNI MANAGEMENT SYSTEM - AUTHENTICATION STYLESHEET
+   10,000x High-Tech Professional Aesthetic
+   ========================================================================= */
+
+:root {
+    --brand-primary: #3B82F6; 
+    --brand-primary-glow: rgba(59, 130, 246, 0.6);
+    --brand-accent: #06B6D4; /* Cyan accent for high tech feel */
+    --brand-accent-glow: rgba(6, 182, 212, 0.4);
+    
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-light: rgba(255, 255, 255, 0.12);
+    --border-highlight: rgba(255, 255, 255, 0.25);
+    
+    --radius-md: 12px;
+    --radius-lg: 20px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--text-main);
+    overflow: hidden; /* Prevents scrollbars entirely for app-like feel */
+    background-color: #030612;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================================
+   IMMERSIVE BACKGROUND VIDEO LAYER
+   ========================================================================= */
+.video-container {
+    position: fixed;
+    top: 0; 
+    left: 0;
+    width: 100vw; 
+    height: 100vh;
+    z-index: -1; /* Placed completely behind everything */
+}
+
+#bg-video {
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; /* Ensures video scales perfectly to screen */
+    transform: scale(1.05); /* Slight scale to hide edges if browser resizes */
+}
+
+/* Crisp, clear 4K video overlay */
+.video-overlay {
+    position: absolute;
+    top: 0; 
+    left: 0;
+    width: 100%; 
+    height: 100%;
+    /* Very slight darkening just to aid text readability, NO blur to preserve 4K */
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.45) 100%);
+}
+
+/* =========================================================================
+   MAIN LAYOUT STACKING
+   ========================================================================= */
+.auth-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================================================================
+   LOGO PRESENTATION
+   ========================================================================= */
+.logo-wrapper {
+    position: fixed;
+    top: 2rem;
+    left: 2.5rem;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Brand Text Classes */
+.brand-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+}
+.logo-text {
+    font-size: 1.8rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    font-family: 'Outfit', sans-serif;
+    background: linear-gradient(90deg, #00FFFF, #FF00FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.1;
+    margin: 0;
+}
+.brand-subtext {
+    font-size: 0.65rem;
+    font-family: 'Inter', sans-serif;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.15em;
+    margin: 0;
+}
+
+/* Sparkle Logo Animation Containment */
+.sparkle-logo-wrap {
+    position: relative;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(59, 130, 246, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    flex-shrink: 0;
+}
+
+.main-logo {
+    max-width: 36px;
+    max-height: 36px;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: neonPulse 3s infinite alternate 0.8s;
+}
+
+/* Neon Sparkle Elements */
+.sparkle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: #00FFFF;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #00FFFF, 0 0 15px #FF00FF;
+    animation: sparkle-shoot 2s infinite ease-out;
+}
+.s1 { top: -2px; right: -2px; animation-delay: 0s; }
+.s2 { bottom: -2px; left: -2px; animation-delay: 0.6s; }
+.s3 { top: 50%; right: -6px; animation-delay: 1.2s; }
+
+@keyframes sparkle-shoot {
+    0% { transform: scale(0) translate(0,0); opacity: 0; }
+    50% { transform: scale(1.5) translate(8px, -8px); opacity: 1; }
+    100% { transform: scale(0) translate(16px, -16px); opacity: 0; }
+}
+
+@keyframes popIn {
+    0% { transform: scale(0) rotate(-10deg); opacity: 0; filter: blur(20px); }
+    70% { transform: scale(1.1) rotate(5deg); opacity: 1; filter: blur(0px); }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; filter: blur(0px); }
+}
+
+@keyframes neonPulse {
+    0% { filter: drop-shadow(0 0 5px rgba(0, 255, 255, 0.5)); }
+    100% { filter: drop-shadow(0 0 15px rgba(255, 0, 255, 0.6)); }
+}
+
+/* =========================================================================
+   PREMIUM GLASSMORPHISM AUTH CARD
+   ========================================================================= */
+.glass-panel {
+    background: rgba(6, 11, 25, 0.4); /* More transparent for video visibility */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 40px rgba(59, 130, 246, 0.1);
+    width: 100%;
+    max-width: 400px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    transform: translateY(-2%); /* Optical centering */
+}
+
+/* High-tech corner accents */
+.glass-panel::before, .glass-panel::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--brand-primary);
+    opacity: 0.4;
+    transition: 0.3s ease;
+}
+.glass-panel::before { top: 1rem; left: 1rem; border-right: none; border-bottom: none; }
+.glass-panel::after { bottom: 1rem; right: 1rem; border-left: none; border-top: none; }
+.glass-panel:hover::before, .glass-panel:hover::after { opacity: 1; transform: scale(1.1); }
+
+/* =========================================================================
+   FUTURISTIC NEON TAB NAVIGATION
+   ========================================================================= */
+.tab-container {
+    display: flex;
+    margin-bottom: 2.5rem;
+    position: relative;
+    z-index: 2;
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 50px;
+    padding: 0.4rem;
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.2), inset 0 0 25px rgba(0, 255, 255, 0.1);
+}
+
+/* Cyberpunk Neon border animation */
+.tab-container::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    z-index: -1;
+    border-radius: 52px;
+    background: linear-gradient(90deg, #FF00FF, #00FFFF, #FF00FF, #00FFFF);
+    background-size: 300%;
+    animation: neonGlow 4s linear infinite;
+    opacity: 0.8;
+}
+
+@keyframes neonGlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    padding: 0.9rem 1rem;
+    font-size: 1.05rem;
+    font-weight: 900;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    border-radius: 40px;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1;
+    position: relative;
+}
+
+.tab:hover {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab.active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    /* Colorful gradient text */
+    background-image: linear-gradient(90deg, #00FFFF, #FF00FF);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 25px rgba(255, 0, 255, 0.8);
+    box-shadow: inset 0 0 15px rgba(0, 255, 255, 0.4), 0 0 15px rgba(255, 0, 255, 0.2);
+}
+
+/* =========================================================================
+   FORMS & INPUTS
+   ========================================================================= */
+.auth-form {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.auth-form.active-form {
+    display: flex;
+    animation: fadeInSlide 0.4s ease-out forwards;
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.input-group i {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    transition: 0.3s ease;
+}
+
+.input-group input, .input-group select {
+    width: 100%;
+    padding: 0.9rem 1rem 0.9rem 2.8rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    color: var(--text-main);
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    outline: none;
+    transition: all 0.3s ease;
+    appearance: none;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.input-group input:focus, .input-group select:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15), inset 0 0 10px rgba(59, 130, 246, 0.1);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* Icon glow on input focus */
+.input-group:focus-within i {
+    color: var(--brand-primary);
+    filter: drop-shadow(0 0 5px var(--brand-primary-glow));
+}
+
+.input-group select option {
+    background: #0A0F1D;
+    color: #fff;
+    padding: 10px;
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+.checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    user-select: none;
+}
+
+.forgot-link {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.forgot-link:hover {
+    color: var(--brand-primary);
+    text-shadow: 0 0 8px var(--brand-primary-glow);
+}
+
+/* =========================================================================
+   BUTTONS
+   ========================================================================= */
+.auth-btn {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 1.2rem;
+    background: linear-gradient(135deg, #0A66C2 0%, #3B82F6 100%);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    color: white;
+    font-weight: 700;
+    font-size: 1.05rem;
+    font-family: 'Outfit', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%; width: 50%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.3), transparent);
+    transform: skewX(-20deg);
+    transition: 0s;
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(29, 78, 216, 0.6);
+    background: linear-gradient(135deg, #4F46E5 0%, #2563EB 100%);
+}
+
+.auth-btn:hover::after {
+    left: 200%;
+    transition: 0.8s ease-in-out;
+}
+
+/* SSO / Divider */
+.sso-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 1rem 0;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.sso-divider::before, .sso-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.sso-divider span {
+    padding: 0 1rem;
+}
+
+.sso-btn {
+    width: 100%;
+    padding: 1rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    color: var(--text-main);
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.sso-btn.linkedin-btn:hover {
+    background: rgba(10, 102, 194, 0.1);
+    border-color: rgba(10, 102, 194, 0.5);
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(10, 102, 194, 0.2);
+}
+
+.linkedin-btn i {
+    color: #0A66C2;
+    font-size: 1.25rem;
+}
+
+.ph-spin {
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
